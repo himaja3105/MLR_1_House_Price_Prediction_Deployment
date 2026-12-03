@@ -14,13 +14,13 @@ Multiple Linear Regression is a supervised Machine Learning algorithm used to pr
 
 **Regression Equation:**
 
-Y = b₀ + b₁X₁ + b₂X₂ + ... + bₙXₙ
+Y = m1x1+m2x2+.....mnXn+c
 
 Where:
 
 - Y = Predicted house price
-- b₀ = Intercept
-- b₁, b₂, ..., bₙ = Regression coefficients
+- c = Intercept
+- m₁, m₂, ..., mₙ = Regression coefficients
 - X₁, X₂, ..., Xₙ = Independent variables
 - n = Number of independent variables
 
@@ -149,13 +149,10 @@ The predicted values were compared with the actual values to evaluate how accura
 The R² score, also known as the Coefficient of Determination, measures how well the model explains the variation in the dependent variable.
 
 **Formula:**
+\[
+R^2 = 1 - \frac{\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}{\sum_{i=1}^{n}(y_i-\bar{y})^2}
+\]
 
-R² = 1 - (SSres / SStot)
-
-Where:
-
-- SSres = Sum of Squared Residuals
-- SStot = Total Sum of Squares
 
 **Training R² Score:**
 
@@ -183,20 +180,13 @@ The following metrics were used to evaluate prediction errors.
 
 MSE calculates the average squared difference between actual and predicted values.
 
-MSE = Σ(y - ŷ)² / n
+MSE = Σ(y - ŷ)² / n-1
 
 ### Root Mean Squared Error (RMSE)
 
 RMSE is the square root of MSE and represents prediction error in the same unit as the target variable.
 
-RMSE = √[Σ(y - ŷ)² / n]
-
-### Mean Absolute Error (MAE)
-
-MAE calculates the average absolute difference between actual and predicted values.
-
-MAE = Σ|y - ŷ| / n
-
+RMSE = √[Σ(y - ŷ)² / n-1]
 The loss values were calculated separately for training and testing datasets.
 
 ## 12. Actual vs Predicted Visualization
@@ -227,7 +217,7 @@ The saved Pickle file was downloaded from Google Colab for further integration w
 ```python
 from google.colab import files
 
-files.download("MLR_Model(1).pkl")
+files.download("MLR_Model.pkl")
 ```
 
 ## 15. Frontend Development Using HTML and CSS
